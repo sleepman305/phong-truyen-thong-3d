@@ -40,7 +40,7 @@ export const MOC=[
 ['2025','Sắp xếp tổ chức bộ máy, Cục Hải quan tỉnh Quảng Ninh được tổ chức lại thành Chi cục Hải quan khu vực VIII.',9,'v7'],
 ['2027','Từ ngày 01/01/2027, đơn vị mang tên Hải quan khu vực VIII.',2,null]];
 /** Phim chiếu trên màn hình lớn. */
-export const PHIM=[['gioi-thieu','Giới thiệu Hải quan Quảng Ninh','Khoảng 9 phút'],['lich-su','Lịch sử Hải quan Quảng Ninh','Khoảng 23 phút'],['khai-truong','Phòng truyền thống Hải quan Quảng Ninh năm 2022','Khoảng 8 phút']];
+export const PHIM=[['gioi-thieu','Giới thiệu Hải quan Quảng Ninh','Khoảng 9 phút'],['lich-su','Lịch sử Hải quan Quảng Ninh','Khoảng 23 phút']];
 /** Lãnh đạo: q = quá trình công tác. Nguồn chính: phim "Chân dung lãnh đạo qua các thời kỳ" của đơn vị (2022); phần sau năm 2022 theo quyết định, văn bản và tin công khai. */
 const N22='Tư liệu "Chân dung lãnh đạo qua các thời kỳ" của đơn vị, năm 2022.';
 export const LD={
