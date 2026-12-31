@@ -1,8 +1,8 @@
-/** Các lớp mở trên nền phòng 3D: xem album (vuốt, phóng), lật tập khuông nhạc, đài phát bài hát, xem phim YouTube, xoay hình nộm 360 độ. © by SirV */
+/** Các lớp mở trên nền phòng 3D: xem album (vuốt, phóng), lật tập khuông nhạc, đài phát bài hát, xem phim YouTube, xoay hình nộm 360 độ. */
 import {BAIHAT,KHUONG,YT} from './noi-dung.js';
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},kep=(x,a,b)=>Math.min(b,Math.max(a,x));
 /** Bản một tệp hoặc mở bằng file: thì những tệp nặng lấy từ trang GitHub. */
-export const XA=location.protocol=='file:'||window.TEP?'https://sleepman305.github.io/phong-truyen-thong-3d/':'';
+export const XA=location.protocol=='file:'||window.TEP?'https://phong-truyen-thong-hqkv8.pages.dev/':'';
 const url=u=>(window.TEP&&window.TEP[u])||XA+u;
 /* ---------- Album ảnh ---------- */
 /** Mở album: ds = [{to, nho, chu, rong, cao}], i = ảnh mở đầu; sach = lật như trang sách. */
@@ -50,15 +50,11 @@ const KT={'bia-0':[1037,1453],'bia-1':[1031,1582],'tu-hao-0':[1438,2047],'khuc-c
 export const TRANG=KHUONG.flatMap(([k,ten,tg,so])=>Array.from({length:so},(_,j)=>({k,to:`khuong/${k}-${j}.webp`,nho:`khuong/${k}-${j}-n.webp`,chu:`${ten}. ${tg}${so>1&&k!='bia'?`, trang ${j+1}`:''}`,rong:KT[`${k}-${j}`][0],cao:KT[`${k}-${j}`][1]})));
 export function moSach(k,dong){Album.mo('Tập ca khúc Hải quan Quảng Ninh',TRANG,Math.max(0,TRANG.findIndex(t=>t.k==(k||'bia'))),{sach:true,dong,phu(p,i){const b=BAIHAT.findIndex(x=>x[4]&&x[4]==TRANG[i].k);if(b<0)return;const n=E('button'),ve=()=>{if(n.isConnected||!n.parentNode)n.textContent=Dai.i==b&&Dai.phat_?'Tạm dừng':'Nghe bài này'};n.onclick=()=>Dai.bat(b);Dai.them(ve);ve();p.append(n)}})}
 /* ---------- Phim trên YouTube ---------- */
-/** Mở phim ngay trong trang. Mở từ tệp trên máy thì YouTube không cho nhúng, phải mở trang YouTube. */
-/** Phim YouTube không cho nhúng (kiểm 31/12/2026): mở thẳng trang YouTube. */
-const NGOAI=new Set(['mMHJgT0xOds','uqA9Yw89k-E']);
-export function xemYT(id,ten,truoc){truoc&&truoc();if(location.protocol=='file:'||NGOAI.has(id)){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return}Dai.dung();$('ytten').textContent=ten;const f=E('iframe');f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=vi`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=ten;$('ytk').replaceChildren(f);$('ytng').href='https://www.youtube.com/watch?v='+id;$('yt').classList.add('mo')}
-export const dongYT=()=>{if(!$('yt').classList.contains('mo'))return false;$('yt').classList.remove('mo');$('ytk').replaceChildren();return true};$('ytdong').onclick=dongYT;$('yt').addEventListener('click',e=>{if(e.target.id=='yt')dongYT()});
-export const dsYT=(n,muc,truoc)=>{for(const m of muc){const y=YT[m];if(!y)continue;n.append(E('h3','',y[0]));const g=E('div','yt-ds');for(const[id,ten,s]of y[1]){const b=E('button'),k=E('div'),a=E('img');a.loading='lazy';a.alt='';a.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;a.onerror=()=>a.remove();k.append(a,E('i','',phut(s)));b.append(k,E('span','',ten));b.onclick=()=>xemYT(id,ten,truoc);g.append(b)}n.append(g)}};
+/** Danh sách phim; bấm một phim thì gọi mo(mã, tên) để phát trên màn hình trong phòng. */
+export const dsYT=(n,muc,mo)=>{for(const m of muc){const y=YT[m];if(!y)continue;n.append(E('h3','',y[0]));const g=E('div','yt-ds');for(const[id,ten,s]of y[1]){const b=E('button'),k=E('div'),a=E('img');a.loading='lazy';a.alt='';a.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;a.onerror=()=>a.remove();k.append(a,E('i','',phut(s)));b.append(k,E('span','',ten));b.onclick=()=>mo(id,ten);g.append(b)}n.append(g)}};
 /* ---------- Hình nộm xoay 360 độ ---------- */
-/** Xoay bằng chuỗi ảnh kết xuất Blender: 120 góc, cách 3 độ. Lúc xoay vẽ ảnh vừa (hoà hai góc liền nhau cho êm), dừng lại thì hiện ảnh nét. */
-export const Nom=(()=>{const N=120,h=$('nom'),cv=$('nomc'),x=cv.getContext('2d');let L=[],ii=0,A=[],net=null,netG=-1,g=0,v=0,z=1,py=0,chay=0,tay=false,truoc=0,yen=0,tuXoay=0,dem=0;
+/** Xoay bằng chuỗi ảnh ma nơ canh: 96 góc, cách 3,75 độ. Lúc xoay vẽ ảnh vừa (hoà hai góc liền nhau cho êm), dừng lại thì hiện ảnh nét. */
+export const Nom=(()=>{const N=96,BC=360/N,h=$('nom'),cv=$('nomc'),x=cv.getContext('2d');let L=[],ii=0,A=[],net=null,netG=-1,g=0,v=0,z=1,py=0,chay=0,tay=false,truoc=0,yen=0,tuXoay=0,dem=0;
  const ds=[];for(let b=40;b>=1;b=b==40?20:b==20?8:b==8?4:b==4?2:b==2?1:0){for(let i=0;i<N;i+=b)if(!ds.includes(i))ds.push(i);if(b==1)break}   // nạp thưa trước, dày sau
  async function nap(k,m){A=Array(N).fill(null);dem=0;const q=ds.slice(),lam=async()=>{while(q.length&&m==chay){const i=q.shift();try{const r=await fetch(url(`nom/${k}/${String(i).padStart(3,'0')}.webp`));if(!r.ok)throw 0;const b=await createImageBitmap(await r.blob());if(m==chay){A[i]=b;dem++;$('nomp').style.width=dem/N*100+'%';if(dem==N)$('nomp').parentNode.style.opacity=0}else b.close()}catch{}}};await Promise.all(Array.from({length:8},lam))}
  /** Góc có sẵn gần nhất về hai phía của góc cần vẽ. */
@@ -68,8 +64,8 @@ export const Nom=(()=>{const N=120,h=$('nom'),cv=$('nomc'),x=cv.getContext('2d')
   const cy=Y+c*.965,r=c*.17,G=x.createRadialGradient(W/2,0,0,W/2,0,r);G.addColorStop(0,'rgba(30,16,8,.50)');G.addColorStop(.45,'rgba(30,16,8,.22)');G.addColorStop(1,'rgba(30,16,8,0)');x.save();x.translate(0,cy);x.scale(1,.17);x.fillStyle=G;x.fillRect(W/2-r,-r,2*r,2*r);x.restore();
   if(net&&netG==i&&f<.02){x.drawImage(net,X,Y,w,c);return}
   x.drawImage(im,X,Y,w,c);if(b&&b[0]!=a[0]&&a[1]+b[1]<2&&f>.02){x.globalAlpha=f;x.drawImage(A[b[0]],X,Y,w,c);x.globalAlpha=1}}
- function nhip(t){if(!h.classList.contains('mo'))return;requestAnimationFrame(nhip);const d=Math.min(.05,(t-truoc)/1000);truoc=t;if(!tay){if(tuXoay)v+=(16-v)*Math.min(1,d*2);else v*=Math.exp(-d*2.6);g+=v*d;if(!tuXoay&&Math.abs(v)<5){const dich=Math.round(g/3)*3;g+=(dich-g)*Math.min(1,d*7);if(Math.abs(dich-g)<.02){g=dich;v=0;yen+=d}}else yen=0}else yen=0;
-  if(yen>.12&&net==null&&netG==-1){const i=((Math.round(g/3)%N)+N)%N,k=L[ii].k,m=chay;netG=i;fetch(url(`nom/${k}/to/${String(i).padStart(3,'0')}.webp`)).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(m==chay&&netG==i)net=b;else b.close()}).catch(()=>0)}
+ function nhip(t){if(!h.classList.contains('mo'))return;requestAnimationFrame(nhip);const d=Math.min(.05,(t-truoc)/1000);truoc=t;if(!tay){if(tuXoay)v+=(16-v)*Math.min(1,d*2);else v*=Math.exp(-d*2.6);g+=v*d;if(!tuXoay&&Math.abs(v)<5){const dich=Math.round(g/BC)*BC;g+=(dich-g)*Math.min(1,d*7);if(Math.abs(dich-g)<.02){g=dich;v=0;yen+=d}}else yen=0}else yen=0;
+  if(yen>.12&&net==null&&netG==-1){const i=((Math.round(g/BC)%N)+N)%N,k=L[ii].k,m=chay;netG=i;fetch(url(`nom/${k}/to/${String(i).padStart(3,'0')}.webp`)).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{if(m==chay&&netG==i)net=b;else b.close()}).catch(()=>0)}
   if(yen==0&&netG!=-1){net&&net.close();net=null;netG=-1}ve()}
  const co=()=>{const r=cv.getBoundingClientRect(),k=Math.min(2.5,devicePixelRatio||1);cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k)};
  function chon(i){ii=(i+L.length)%L.length;const m=++chay,d=L[ii];net&&net.close();net=null;netG=-1;A.forEach(b=>b&&b.close());z=1;py=0;g=-24;v=30;tuXoay=1;$('nomt').textContent=d.ten;$('nomm').textContent=d.mota;$('nomp').style.width=0;$('nomp').parentNode.style.opacity=1;h.querySelectorAll('.nomds button').forEach((b,j)=>b.setAttribute('aria-pressed',j==ii));nap(d.k,m)}

@@ -3,7 +3,7 @@ export const TRANH={
  'nd-truso.jpg':'Trụ sở Hải quan khu vực VIII','nd-xanh.jpg':'Hải quan khu vực VIII: Chuyên nghiệp - Minh bạch - Hiệu quả','nd-ngang.jpg':'Hải quan khu vực VIII',
  'V.jpg':'Hải quan Quảng Ninh','V1.jpg':'Thời phong kiến và thời Pháp, Nhật','V2.jpg':'Sau Cách mạng Tháng Tám và tiếp quản năm 1955',
  'V4.jpg':'Sự thành lập Hải quan Quảng Ninh','V5.jpg':'Giai đoạn 1976 - 1985 và thời kỳ đổi mới','V6.jpg':'Giai đoạn 1994 - 2005 và 2006 - 2022',
- 'V7.jpg':'Thành tích nổi bật và sự quan tâm của các cấp lãnh đạo','V8b.jpg':'Hoạt động văn hóa, xã hội, thể dục thể thao','V9.jpg':'Quan hệ quốc tế và định hướng phát triển','V10.jpg':'Tổ chức bộ máy','so-do.jpg':'Sơ đồ tham quan','nentp.jpg':'Trang phục Hải quan qua các thời kỳ',
+ 'V7.jpg':'Thành tích nổi bật và sự quan tâm của các cấp lãnh đạo','V8b.jpg':'Hoạt động văn hóa, xã hội, thể dục thể thao','V9.jpg':'Quan hệ quốc tế và định hướng phát triển','V10.jpg':'Tổ chức bộ máy','so-do.jpg':'Sơ đồ tham quan','nentp.jpg':'Trang phục Hải quan thời kỳ đầu (ảnh dựng lại theo hiện vật)',
  'hv-hc-1sao.jpg':'Huân chương Lao động hạng Ba','hv-hc-2sao.jpg':'Huân chương Lao động hạng Nhì','hv-hc-3sao.jpg':'Huân chương Lao động hạng Nhất','hv-hc-doclap.jpg':'Huân chương Độc lập','hv-hc-ahld.jpg':'Danh hiệu Anh hùng Lao động thời kỳ đổi mới',
  'hv-co-cp.jpg':'Cờ thi đua của Chính phủ, năm 2018','hv-co-btc.jpg':'Cờ thi đua của Bộ Tài chính, năm 2010','hv-co-ubnd.jpg':'Cờ thi đua của Ủy ban nhân dân tỉnh Quảng Ninh, năm 2019','hv-bk2.jpg':'Bằng khen của Thủ tướng Chính phủ','hv-bk3.jpg':'Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh','hv-bk4.jpg':'Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh',
  'tv-matuy.jpg':'Ma túy tổng hợp bị thu giữ','tv-phao.jpg':'Pháo bị thu giữ, niêm phong tại kho','tv-tete.jpg':'Tê tê bị giấu trong thùng xe','tv-bien.jpg':'Chó nghiệp vụ kiểm tra hàng hóa trên biển','tv-sung.jpg':'Súng đồ chơi bị thu giữ','tv-thuocla.jpg':'Thuốc lá nhập lậu tại Móng Cái','tv-dienthoai.jpg':'Điện thoại, linh kiện nhập lậu','tv-tieuhuy.jpg':'Tiêu hủy ba kích nhập lậu','tv-covat1.jpg':'Bộ ấm chén gốm sứ bị thu giữ','tv-covat2.jpg':'Bình, lọ hoa lam bị thu giữ',
@@ -13,39 +13,51 @@ export const TRANH={
 export const KHU=[['Sảnh đón',0],['Đại sảnh',1],['Sa bàn',2],['Khánh tiết',3],['Chống buôn lậu',16],['Lịch sử',5],['Trang phục',7],['Chân dung lãnh đạo',11],['Bộ máy',13],['Chiếu phim',15],['Thư viện ảnh','thuvien'],['Phòng nhạc','phongnhac']];
 /** Lối đi nối các điểm đứng (hai chiều). */
 export const LOI_DI=[[0,1],[0,16],[16,17],[16,18],[16,19],[17,18],[17,19],[18,19],[1,2],[1,4],[1,10],[2,3],[3,4],[3,10],[4,5],[4,9],[5,6],[5,9],[6,7],[6,8],[7,8],[8,9],[10,11],[10,13],[10,15],[11,12],[11,13],[12,14],[12,15],[13,14],[14,15]];
-/** Lời thuyết minh từng điểm (giọng đọc: tieng/<số>.mp3). Lời ChatGPT viết theo tu-lieu/loi/giao.md, đã biên tập. Căn cứ: tranh tường Phòng truyền thống 2022; phụ lục Công văn số 6591/HQKV8-TCCB ngày 14/12/2026; Nghị định số 02/2021/NĐ-CP (trang phục). */
+/** Lời thuyết minh từng điểm (giọng đọc: tieng/<số>.mp3), viết lại 31/12/2026: HT chê bản cũ sến, cần lời gần gũi, rõ ý, không hoa mỹ. Căn cứ: tranh tường Phòng truyền thống 2022; phụ lục Công văn số 6591/HQKV8-TCCB ngày 14/12/2026; Nghị định số 02/2021/NĐ-CP (trang phục). */
 export const LOI=[
-"Kính chào quý khách đến với Phòng truyền thống điện tử Hải quan khu vực VIII. Trên cổng có dòng chữ “Bảo vệ lợi ích, chủ quyền quốc gia”. Công việc gói trong dòng chữ ấy, có hôm là thủ tục cho một chuyến hàng, có đêm là một chuyến tuần tra.",
-"Người xưa đúc hình chim Lạc lên trống đồng để lưu lại chuyện của thời mình. Phòng này kể chuyện người hải quan bằng những gì còn giữ được. Từ sa bàn giữa sảnh, bên trái là chuyện qua các thời, bên phải là những người đã làm nên câu chuyện ấy.",
-"Đường biên trên sa bàn nhìn chừng một gang tay, đi tuần mới thấy dài. Ảnh vệ tinh nối Móng Cái, Hoành Mô, Bắc Phong Sinh với vùng cảng Hòn Gai, Cẩm Phả, Vạn Gia. Chạm vào huy hiệu đang xoay của từng đơn vị, kể cả Đội Kiểm soát Hải quan, quý khách sẽ bay xuống tận nơi.",
-"Khu khánh tiết có tượng Chủ tịch Hồ Chí Minh, mặt trống đồng và phù điêu sen. Hai bên là huân chương, cờ thi đua, bằng khen của các thế hệ. Mỗi tấm bằng chỉ ghi một ngày, còn công việc để có ngày ấy thường kéo dài nhiều năm.",
-"Chuyện bắt đầu ở năm 1945, ngay trên bức tường bên trái cửa vào. Đi hết một vòng, quý khách sẽ trở lại gần chỗ vừa đứng, nhưng đã đi qua mấy thế hệ người hải quan. Những mốc gần đây nhất nằm ở bức tường bên phải.",
-"Những ngày đầu, theo Nghị định 192-TC ngày 5 tháng 2 năm 1946, vùng Quảng Ninh ngày nay có 4 Chánh thu sở và 5 Phụ thu sở. Gần chín năm sau, ngày 15 tháng 12 năm 1954, nơi đây có tổ chức hải quan đầu tiên, mang tên Chi sở Hải quan Hải Ninh.",
-"Hồng Quảng và Hải Ninh từng là hai tên gọi riêng, rồi về chung một nhà. Ngày 27 tháng 5 năm 1955, Chi sở Hải quan Hồng Quảng được tạm thời thành lập. Ngày 8 tháng 2 năm 1964, Hải quan Hồng Quảng và Hải quan Hải Ninh hợp nhất thành Chi cục Hải quan Quảng Ninh.",
-"Khoác áo vào là người ta nhận ra mình làm việc gì, trước cả khi biết tên mình. Áo xuân hè và thu đông màu xanh đen, lễ phục màu ghi hồng, áo chống buôn lậu in rằn ri. Chạm vào từng hình nộm rồi xoay một vòng, quý khách sẽ thấy rõ cành tùng vàng ở ve cổ và Quốc huy trên mũ.",
-"Đất nước thống nhất, rồi đổi mới, đường biên và bến cảng cũng nhộn nhịp dần lên. Năm 1994, Hải quan tỉnh Quảng Ninh đổi tên thành Cục Hải quan tỉnh Quảng Ninh, cái tên theo nhiều người trong ngành suốt cả một đời công tác.",
-"Năm 2005, đơn vị được phong tặng danh hiệu Anh hùng Lao động thời kỳ đổi mới. Năm 2025, đơn vị được tổ chức lại thành Chi cục Hải quan khu vực VIII. Từ ngày 1 tháng 1 năm 2027, tên gọi là Hải quan khu vực VIII. Tên có thay đổi, cửa ngõ phải gác thì vẫn ở đây.",
-"Ở gian lịch sử, người ta nhớ một năm. Sang gian này, điều đọng lại có lẽ là một gương mặt. Chân dung các đồng chí lãnh đạo ở ngay trước mắt, tiếp đến là phần tổ chức bộ máy, và phim tư liệu được chiếu ở cuối phòng.",
-"Dãy chân dung bắt đầu từ năm 1964, khi đất nước còn chia hai miền. Một bức ảnh giữ lại gương mặt ở một thời điểm, còn hồ sơ bên dưới cho biết người ấy đã làm những công việc gì qua nhiều năm. Chạm vào từng ảnh để đọc quá trình công tác.",
-"Hai chữ hội nhập ở đây đi cùng những cái tên cụ thể. Đó là các đồng chí lãnh đạo đơn vị trong thời kỳ đổi mới và hội nhập. Chạm vào một bức chân dung, quý khách có thể đọc từng chặng công tác của người trong ảnh.",
-"Mỗi giai đoạn, bộ máy được sắp xếp một khác, nhưng nhìn kỹ sẽ thấy việc nào cũng có người nối tiếp. Cạnh phần tổ chức là tư liệu về những chuyến đồng nghiệp hải quan các nước đến thăm đơn vị.",
-"Đây là các đồng chí Phó Cục trưởng qua các thời kỳ. Với người từng làm cùng, mỗi gương mặt gợi nhớ trước hết đến một công việc cụ thể. Chạm vào từng ảnh sẽ thấy đồng chí ấy từng công tác ở đâu và đảm nhiệm những phần việc nào.",
-"Có những đoạn lịch sử đọc trên tường chỉ mất vài giây, đến khi xem thành phim mới có dịp nhìn lâu hơn. Trên màn hình có hai lựa chọn. Quý khách có thể chạm để mở phim lịch sử hoặc phim giới thiệu đơn vị.",
-"Gian Mặt trận chống buôn lậu đưa câu chuyện về từng món hàng đã bị giữ lại. Có món nhìn qua rất đỗi bình thường. Những bức ảnh chụp tang vật thật cho thấy chúng trông ra sao, còn các mô hình được dựng để khách xem ngay trong gian.",
-"Trong những ảnh này có những món cầm gọn trong tay, nhưng hậu quả nếu chúng lọt ra ngoài thì khó đo bằng kích thước. Điện thoại và đồ chơi nguy hiểm nằm cạnh ma túy, thuốc lá ngoại. Chạm vào từng ảnh, quý khách sẽ thấy rõ tang vật đã bị bắt giữ.",
-"Giữ được tang vật mới xong phần việc đầu tiên. Pháo nổ, mỹ phẩm hay động vật hoang dã vận chuyển trái phép đều phải xử lý theo quy định. Tùy loại tang vật mà việc tiếp theo có thể là niêm phong hoặc tiêu hủy.",
-"Một món gốm đã qua bao đời người vẫn có thể bị giấu vào một chuyến hàng như mọi món đồ khác. Trong tủ là mô hình để xem dáng gốm và hoa văn lam. Ảnh hai bên chụp những cổ vật gốm sứ hoa lam đã bị thu giữ."
+"Xin chào quý khách. Đây là Phòng truyền thống điện tử Hải quan khu vực VIII, nơi lưu giữ tư liệu, hình ảnh về quá trình xây dựng và phát triển của đơn vị. Mời quý khách đi thẳng vào đại sảnh, hoặc chọn khu muốn xem ở hàng nút phía dưới.",
+"Giữa đại sảnh là sa bàn địa bàn quản lý của đơn vị. Bên trái là khu lịch sử, từ năm 1945 đến nay. Bên phải là khu giới thiệu tổ chức bộ máy và các thế hệ lãnh đạo. Chỗ nào có vòng sáng nhỏ, quý khách chạm vào để xem kỹ hơn.",
+"Sa bàn được dựng từ ảnh vệ tinh và độ cao thật của địa hình. Mỗi huy hiệu đang xoay là một đơn vị thuộc Hải quan khu vực VIII. Quý khách chạm vào huy hiệu để bay xuống nơi đơn vị làm việc, rồi vào thăm phòng truyền thống của đơn vị đó.",
+"Đây là khu khánh tiết, chính giữa là tượng Chủ tịch Hồ Chí Minh. Hai bên trưng bày huân chương, cờ thi đua và bằng khen của đơn vị qua các thời kỳ. Quý khách chạm vào từng khung để đọc rõ nội dung.",
+"Khu lịch sử bắt đầu từ năm 1945, ở bức tường bên trái. Quý khách xem hết tường bên trái rồi vòng sang bên phải là đi đúng trình tự thời gian. Cuối phòng là tủ trưng bày trang phục Hải quan.",
+"Theo Nghị định 192-TC ngày 5 tháng 2 năm 1946, khu vực Quảng Ninh ngày nay có 4 Chánh thu sở và 5 Phụ thu sở. Đến ngày 15 tháng 12 năm 1954, Chi sở Hải quan Hải Ninh được thành lập. Đây là tổ chức hải quan đầu tiên trên địa bàn Quảng Ninh.",
+"Ngày 27 tháng 5 năm 1955, Chi sở Hải quan Hồng Quảng được tạm thời thành lập. Lúc này trên địa bàn có hai tổ chức hải quan, một ở Hải Ninh, một ở Hồng Quảng. Ngày 8 tháng 2 năm 1964, hai đơn vị hợp nhất thành Chi cục Hải quan Quảng Ninh.",
+"Đây là trang phục Hải quan theo Nghị định số 02 năm 2021 của Chính phủ. Bên trái là trang phục mùa hè màu xanh đen, có áo ngắn tay, áo dài tay, tiếp đến là trang phục mùa đông. Bên phải là lễ phục màu ghi hồng và trang phục chống buôn lậu. Quý khách chạm vào từng bộ để xoay và xem rõ các chi tiết.",
+"Phần này giới thiệu đơn vị từ năm 1976 đến năm 2005. Năm 1985, đơn vị mang tên Hải quan Quảng Ninh. Năm 1994, đơn vị đổi tên thành Cục Hải quan tỉnh Quảng Ninh, và tên gọi này được dùng trong hơn 30 năm.",
+"Năm 2005, đơn vị được phong tặng danh hiệu Anh hùng Lao động thời kỳ đổi mới. Năm 2025, đơn vị được tổ chức lại thành Chi cục Hải quan khu vực VIII. Từ ngày 1 tháng 1 năm 2027, đơn vị mang tên Hải quan khu vực VIII. Các lần đổi tên được ghi đầy đủ trong bảng Tên gọi qua các thời kỳ.",
+"Khu này giới thiệu con người và tổ chức của đơn vị. Bên trái là chân dung các đồng chí lãnh đạo, bên phải là tổ chức bộ máy và hoạt động đối ngoại. Màn hình cuối phòng chiếu phim tư liệu.",
+"Đây là chân dung các đồng chí đứng đầu đơn vị, tính từ năm 1964. Dưới mỗi ảnh có ghi thời gian giữ chức vụ. Quý khách chạm vào ảnh để đọc quá trình công tác của từng đồng chí.",
+"Tiếp theo là các đồng chí đứng đầu đơn vị trong thời kỳ đổi mới và hội nhập. Quý khách chạm vào ảnh để xem từng chặng công tác.",
+"Phần này giới thiệu tổ chức bộ máy của đơn vị qua các giai đoạn. Bên cạnh là hình ảnh đơn vị đón tiếp, làm việc với hải quan các nước.",
+"Đây là các đồng chí Phó Cục trưởng qua các thời kỳ. Quý khách chạm vào ảnh để xem thời gian giữ chức vụ và quá trình công tác.",
+"Màn hình này chiếu phim về lịch sử và hoạt động của đơn vị. Quý khách chạm vào màn hình để chọn phim. Phim phát ngay tại đây, muốn xem lớn hơn thì bấm nút Toàn màn hình.",
+"Gian này trưng bày về công tác chống buôn lậu. Trên tường là ảnh chụp tang vật thật đã bị thu giữ. Trong tủ là mô hình dựng lại để quý khách dễ hình dung.",
+"Ở đây có ma túy, thuốc lá ngoại, điện thoại và đồ chơi nguy hiểm. Nhiều món nhỏ gọn, dễ cất giấu, nên việc phát hiện đòi hỏi công chức hải quan phải theo dõi và kiểm tra rất kỹ. Quý khách chạm vào ảnh để xem rõ từng loại.",
+"Bên này là pháo nổ, mỹ phẩm và động vật hoang dã. Sau khi thu giữ, tang vật được niêm phong, bảo quản và xử lý theo quy định. Có loại phải tiêu hủy.",
+"Đây là ảnh những cổ vật gốm sứ hoa lam đã bị thu giữ. Trong tủ là mô hình để quý khách xem kỹ kiểu dáng và hoa văn."
 ];
+/** Chỗ nhìn khi tự dẫn: [điểm đứng]: mỗi câu trong LOI ứng với một chỗ nhìn [x,y,z]; null là giữ nguyên. */
+export const NHIN={
+1:[[0,2,1.6],[-14,1.5,3.2],[14,1.5,3.2],[0,2,1.6]],
+3:[[0,19,4.4],[-8.2,16.6,2.9],[8.2,16.6,2.9]],
+4:[[-24,-6,2.4],[-30,0,1.9],[-39,0,2.2]],
+5:[[-20.9,-7,2.7],[-20.9,-7,2.7],[-24.6,-7,2.9]],
+6:[[-28.3,-7,2.7],[-31.4,-7,2.9],[-34.5,-7,2.7]],
+7:[[-39.8,0,2.0],[-38.4,-3,1.75],[-38.4,2.6,1.75],[-39.8,0,2.0]],
+8:[[-34.9,7,2.9],[-34.9,7,2.9],[-31.4,7,2.7]],
+9:[[-24,7,2.7],[-20.3,7,2.9],[-20.3,7,2.9],[-16.6,7,2.7]],
+10:[[30,0,1.9],[24,5.5,2.4],[39,0,2.9]],
+13:[[17.2,-7,2.9],[22.2,-7,2.9]]};
 /** Lời giới thiệu từng đơn vị (tieng/dv-<mã>.mp3). */
 export const LOIDV={
-"truso": "Trụ sở Hải quan khu vực VIII ở số 296 đường Cái Lân, phường Tuần Châu. Ở cửa khẩu, khách thấy người hải quan làm thủ tục. Còn ở đây là phần việc ít người thấy hơn, của lãnh đạo và các đơn vị tham mưu. Sau lưng tòa nhà là cả một sườn đồi xanh.",
-"hongai": "Hải quan cửa khẩu cảng Hòn Gai làm việc trên vùng nước khoảng 120,5 km², với khu bến chính là Cái Lân. Với khách trên tàu du lịch, tới cảng là bắt đầu chuyến tham quan. Với đồng nghiệp ở Hòn Gai, con tàu đến là có một lượt thủ tục phải làm.",
-"campha": "Hải quan cửa khẩu cảng Cẩm Phả có địa bàn vừa ở bến tàu, vừa ở sân bay. Vùng nước cảng khoảng 335,3 km², có các bến Cửa Ông, Hòn Nét và Con Ong. Ra khỏi vùng nước ấy, đồng nghiệp Cẩm Phả còn làm việc ở Cảng hàng không quốc tế Vân Đồn.",
-"hoanhmo": "Hải quan cửa khẩu Hoành Mô làm việc trên địa bàn 50,33 ha dọc biên giới. Ở đây, nói tên cửa khẩu bên mình thường phải nhắc luôn tên bên kia mới hình dung đủ chỗ qua lại. Bên này là Hoành Mô, đối diện là Động Trung.",
-"bacphongsinh": "Hải quan cửa khẩu Bắc Phong Sinh làm việc trên một dải đất hẹp 45 ha dọc biên giới, đối diện là Lý Hỏa. Ở một địa bàn hẹp như thế, nơi đồng nghiệp làm việc cũng là nơi đồng bào vùng biên sinh sống hằng ngày.",
-"mongcai": "Hải quan cửa khẩu quốc tế Móng Cái làm việc ở hai đầu cầu Bắc Luân 1 và Bắc Luân 2 phía Việt Nam, bên kia là Đông Hưng. Với một xe nông sản xuất khẩu, qua cầu chỉ là một đoạn đường ngắn. Với người đứng gác, đó là chỗ kết thúc một quốc gia và bắt đầu một quốc gia khác.",
-"vangia": "Hải quan cửa khẩu cảng Vạn Gia có vùng nước rộng nhất trong ba cảng biển, khoảng 429,1 km². Nói con số thì nhanh, đi hết vùng nước ấy mới lâu. Địa bàn trải quanh đảo Vĩnh Thực và Hải Hà.",
-"ks-bien": "Đội Kiểm soát Hải quan có tuyến tuần tra trên bờ và cả tuyến phải đi bằng tàu. Ở đây, mép nước chỉ là chỗ đổi phương tiện, công việc thì vẫn tiếp tục."
+"truso": "Trụ sở Hải quan khu vực VIII đặt tại số 296 đường Cái Lân, phường Tuần Châu. Đây là nơi làm việc của lãnh đạo và các đơn vị tham mưu. Ảnh tư liệu và thông tin về đơn vị ở hai bên tường.",
+"hongai": "Hải quan cửa khẩu cảng Hòn Gai quản lý vùng nước cảng rộng khoảng 120,5 km², khu bến chính là Cái Lân. Đơn vị làm thủ tục cho cả tàu chở hàng và tàu du lịch.",
+"campha": "Hải quan cửa khẩu cảng Cẩm Phả phụ trách cả đường biển và đường hàng không. Vùng nước cảng rộng khoảng 335,3 km², gồm các bến Cửa Ông, Hòn Nét và Con Ong. Đơn vị cũng làm việc tại Cảng hàng không quốc tế Vân Đồn.",
+"hoanhmo": "Hải quan cửa khẩu Hoành Mô có địa bàn 50,33 ha dọc biên giới. Đối diện bên kia là cửa khẩu Động Trung của Trung Quốc.",
+"bacphongsinh": "Hải quan cửa khẩu Bắc Phong Sinh có địa bàn 45 ha dọc biên giới. Đối diện bên kia là cửa khẩu Lý Hỏa của Trung Quốc.",
+"mongcai": "Hải quan cửa khẩu quốc tế Móng Cái làm việc tại cầu Bắc Luân 1 và cầu Bắc Luân 2. Bên kia cầu là Đông Hưng, Trung Quốc. Hằng ngày, hàng hóa xuất khẩu, nhập khẩu và người qua lại đều làm thủ tục ở đây.",
+"vangia": "Hải quan cửa khẩu cảng Vạn Gia có vùng nước rộng nhất trong ba cảng biển của đơn vị, khoảng 429,1 km². Địa bàn trải quanh đảo Vĩnh Thực và Hải Hà.",
+"ks-bien": "Đội Kiểm soát Hải quan làm nhiệm vụ tuần tra, kiểm soát chống buôn lậu, cả trên bộ và trên biển. Đơn vị có tàu, xuồng để tuần tra trên vùng biển được giao."
 };
 /** Chuỗi tên gọi của đơn vị. Nguồn: phụ lục CV 6591/HQKV8-TCCB ngày 14/12/2026; ảnh tư liệu lịch sử của đơn vị; Quyết định số 3456/QĐ-BTC ngày 26/11/2026. */
 export const TENGOI=[['1954','Chi sở Hải quan Hải Ninh'],['1955','Chi sở Hải quan Hồng Quảng'],['1964','Chi cục Hải quan Quảng Ninh'],['1985','Hải quan Quảng Ninh'],['1994','Cục Hải quan tỉnh Quảng Ninh'],['2025','Chi cục Hải quan khu vực VIII'],['2027','Hải quan khu vực VIII']];

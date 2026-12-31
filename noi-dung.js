@@ -40,16 +40,18 @@ ks:['Phim về công tác kiểm soát',[['e-DgodvjAFs','Tăng cường phòng, 
 truso:['Phim về đơn vị',[['dE7m69bUbIg','Tổng kết công tác năm 2026',1285],['2Z9ug0zp6U4','Hải quan khu vực VIII vận hành theo mô hình mới',246]]]};
 /** Hình nộm trang phục: vị trí tâm trong phòng (y), ảnh xoay ở nom/<mã>/. Căn cứ: Nghị định số 02/2021/NĐ-CP. */
 export const NOM=[
-{k:'dai-nam',y:-3.46,ten:'Trang phục xuân hè, áo dài tay (nam)',mota:'Màu xanh đen. Áo cổ đức có chân, tay dài có măng séc, tay trái thêu biểu tượng Hải quan. Hai túi ngực, nắp túi hình cánh dơi. Cúc kim loại màu vàng, mặt cúc nổi hình lá chắn.'},
-{k:'xh-nu',y:-2.34,ten:'Trang phục xuân hè, áo ngắn tay (nữ)',mota:'Màu xanh đen. Áo cổ đức có chân, tay ngắn, cửa tay may nẹp, tay trái thêu biểu tượng Hải quan. Ve cổ cài cành tùng vàng, vai áo có đỉa cài cấp hiệu.'},
-{k:'xh-nam',y:2.34,ten:'Trang phục xuân hè, áo ngắn tay (nam)',mota:'Màu xanh đen. Áo cổ đức có chân, tay ngắn, cửa tay may nẹp. Hai túi ngực, nắp túi hình cánh dơi. Biển tên cài bên ngực phải, nền xanh nước biển, có biểu tượng Hải quan.'},
-{k:'chong-bl',y:3.46,ten:'Trang phục chống buôn lậu xuân hè',mota:'Màu xanh rằn ri, dùng khi tuần tra, kiểm soát. Áo cổ đức có hai túi ngực ốp nổi, lưng thêu dòng chữ VIETNAM CUSTOMS màu vàng. Thân trước quần có hai túi ốp nổi. Mặc cùng mũ mềm lưỡi trai gắn hải quan hiệu.'}];
+{k:'ngan-nam',y:-3.68,cao:1.8,ti:0.3406,ten:'Trang phục xuân hè, áo ngắn tay (nam)',mota:'Màu xanh đen. Áo cổ đứng có chân, tay ngắn, tay trái thêu biểu tượng Hải quan. Hai túi ngực ốp nổi, nắp túi hình cánh dơi, cúc màu vàng. Ve cổ cài cành tùng, vai cài cấp hiệu nền xanh đen, ngực phải cài biển tên.'},
+{k:'dai-nu',y:-2.9,cao:1.7,ti:0.2959,ten:'Trang phục xuân hè, áo dài tay (nữ)',mota:'Màu xanh đen. Áo cổ đứng có chân, tay dài có măng séc, tay trái thêu biểu tượng Hải quan. Hai túi ngực, nắp túi hình cánh dơi, cúc màu vàng. Áo cho vào trong quần, thắt dây lưng.'},
+{k:'dong-nam',y:-2.12,cao:1.8,ti:0.31,ten:'Trang phục thu đông (nam)',mota:'Màu xanh đen. Áo khoác cổ bẻ, cài bốn cúc màu vàng, bốn túi ốp nổi. Mặc cùng áo sơ mi trắng và cà vạt xanh đen, đội mũ kê pi.'},
+{k:'le-he-nu',y:2.12,cao:1.7,ti:0.3,ten:'Lễ phục, mặc dịp xuân hè (nữ)',mota:'Màu ghi hồng. Áo khoác cổ bẻ, cài bốn cúc màu vàng, hai túi dưới có nắp. Mặc cùng áo sơ mi trắng, cà vạt xanh đen, mũ kê pi ghi hồng. Nghị định quy định một kiểu lễ phục, dùng chung cho các mùa.'},
+{k:'le-dong-nam',y:2.9,cao:1.8,ti:0.32,ten:'Lễ phục, mặc dịp thu đông (nam)',mota:'Màu ghi hồng. Áo khoác cổ bẻ, cài bốn cúc màu vàng, bốn túi ốp nổi, thân sau có xẻ. Mặc cùng áo sơ mi trắng, cà vạt xanh đen, mũ kê pi ghi hồng. Nghị định quy định một kiểu lễ phục, dùng chung cho các mùa.'},
+{k:'chong-bl',y:3.68,cao:1.8,ti:0.35,ten:'Trang phục chống buôn lậu',mota:'Màu xanh rằn ri, dùng khi tuần tra, kiểm soát. Áo cổ bẻ có hai túi ngực, quần có túi hộp hai bên. Mặc cùng mũ mềm lưỡi trai gắn hải quan hiệu và giày cao cổ.'}];
 /** Các phòng mở thêm: tên, lời dẫn từng điểm (giọng đọc: tieng/<mã>-<số>.mp3). */
 export const PHONG={
 thuvien:{ten:'Thư viện ảnh tư liệu',loi:[
-'Thư viện này giữ những tấm ảnh do nhiều thế hệ trong đơn vị chụp và cất lại. Bức tường phía bắc kể quá trình hình thành, đối diện là các hoạt động của Đảng. Chạm vào một tấm, quý khách sẽ mở được cả tập ảnh cùng chú thích.',
-'Có ảnh chụp hội nghị năm 1982, có ảnh chuyến bay quốc tế đầu tiên tới Vân Đồn năm 2019. Đặt cạnh nhau, chúng cho thấy công việc đã đổi khác ra sao. Phía sau là ảnh sinh hoạt đoàn thể, những ngày anh chị em gác việc cơ quan để cùng nhau làm một việc chung.',
-'Bức tường này lưu những lần lãnh đạo Đảng, Nhà nước và ngành về thăm, kiểm tra. Đối diện là các tấm gương điển hình tiên tiến. Màn hình cuối phòng mở được phim tư liệu trên kênh của đơn vị.']},
+"Đây là thư viện ảnh tư liệu của đơn vị. Tường phía bắc là ảnh về quá trình hình thành, đối diện là ảnh công tác Đảng. Quý khách chạm vào một ảnh để mở cả tập, kèm chú thích.",
+"Ở đây có ảnh hội nghị năm 1982, ảnh chuyến bay quốc tế đầu tiên đến Vân Đồn năm 2019 và nhiều hoạt động nghiệp vụ khác. Tường đối diện là ảnh sinh hoạt của các đoàn thể.",
+"Tường này là ảnh các đồng chí lãnh đạo Đảng, Nhà nước và ngành về thăm, kiểm tra đơn vị. Đối diện là các tấm gương điển hình tiên tiến. Quý khách chạm vào màn hình cuối phòng để xem phim tư liệu."]},
 phongnhac:{ten:'Phòng nhạc Hải quan',loi:[
-'Trên bàn có một chiếc đài cổ và một tập ca khúc mang tên Theo dòng thời gian. Chạm vào đài để chọn bài, chạm vào tập ca khúc để xem bản nhạc. Nhiều trang là nét chép tay của chính người viết bài hát.',
-'Phòng này nhỏ, đủ cho một nhóm ngồi nghe lại những bài hát của mình. Có bài viết về Vạn Gia, có bài viết sau một đêm tuần tra. Ảnh trên tường chụp tại hội diễn nghệ thuật quần chúng của đơn vị năm 2016.']}};
+"Phòng nhạc có 11 bài hát về Hải quan. Quý khách chạm vào chiếc đài để chọn bài, chạm vào tập ca khúc trên bàn để xem bản nhạc.",
+"Ảnh trên tường chụp tại hội diễn nghệ thuật quần chúng của đơn vị năm 2016. Quý khách có thể vừa nghe nhạc, vừa xem ảnh."]}};
