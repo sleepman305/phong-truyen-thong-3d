@@ -295,9 +295,9 @@ function noi(){ngungNoi();const m=++ds_,l=P==chinh?LOI[P.o]:P!=dvi?PHONG[P.k].lo
 function ngungNoi(){ds_++;am.pause();phuDe('')}
 $('ntm2').onclick=()=>{doc=!doc;$('ntm2').setAttribute('aria-pressed',doc);$('ntm2').textContent=doc?'Thuyết minh: bật':'Thuyết minh: tắt';doc?noi():am.pause()};
 /* ---------- Nhạc nền tuỳ chọn ---------- */
-const BAN=[['thinh-phong','Thính phòng','Đàn cello, piano, violin'],['tranh-truc','Tranh và trúc','Đàn tranh, sáo trúc'],['sac-thu','Sắc thu','Piano, cello, guitar']];
+const BAN=[['ngay-hoi','Ngày hội','Trống cơm, Lý cây đa, Lý cây bông'],['nang-xuan','Nắng xuân','Sáo trúc, đàn tranh'],['mua-xuan','Mùa xuân','Vivaldi, dàn dây']];
 /** Bộ phát nhạc: tự nhỏ lại khi có giọng thuyết minh hoặc phim. Dùng nút âm lượng riêng vì iPhone không cho đổi âm lượng thẳng trên thẻ audio. */
-const nhac=(()=>{const a=new Audio;a.loop=true;a.preload='none';a.crossOrigin='anonymous';let cx=null,gn=null,ten=null,to=.5,he=1,nay=0;try{const l=JSON.parse(localStorage.getItem('nhac')||'{}');to=l.to??.5;ten=l.ten===undefined?'thinh-phong':l.ten}catch{ten='thinh-phong'}
+const nhac=(()=>{const a=new Audio;a.loop=true;a.preload='none';a.crossOrigin='anonymous';let cx=null,gn=null,ten=null,to=.5,he=1,nay=0;try{const l=JSON.parse(localStorage.getItem('nhac')||'{}');to=l.to??.5;ten=l.ten===null||BAN.some(b=>b[0]==l.ten)?l.ten:BAN[0][0]}catch{ten=BAN[0][0]}
  const luu=()=>{try{localStorage.setItem('nhac',JSON.stringify({ten,to}))}catch{}},noi_=()=>{if(cx)return;try{cx=new(window.AudioContext||webkitAudioContext);gn=cx.createGain();gn.gain.value=0;cx.createMediaElementSource(a).connect(gn).connect(cx.destination)}catch{gn=null}};
  setInterval(()=>{const co_=!am.paused&&!am.ended||(vid&&!vid.paused),d=ten&&!Dai.phat_?to*.55*he*(co_?.28:1):0;nay+=(d-nay)*.09;if(gn)gn.gain.value=nay;else a.volume=kep(nay,0,1);if(!ten&&nay<.004&&!a.paused)a.pause()},50);
  const phat=()=>{if(!ten)return;noi_();cx?.resume?.();const u=XA+'nhac/'+ten+'.m4a';if(!a.src.endsWith('nhac/'+ten+'.m4a')){a.src=u;nay=0}a.play().catch(()=>0);ve()};
