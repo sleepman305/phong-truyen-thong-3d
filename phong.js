@@ -73,7 +73,7 @@ let P,chinh,dvi,che='phong',ban=false,luot=0,dvHT=null;
 /** Đi từ điểm đang đứng sang điểm i theo lối đi thật: qua từng điểm trung gian, hoà hai ảnh 360 trong khi máy quay di chuyển. */
 const duong=(a,b)=>{if(P!=chinh)return[b];const q=[[a]],da=new Set([a]);while(q.length){const d=q.shift(),c=d[d.length-1];if(c==b)return d.slice(1);for(const[x,y]of LOI_DI){const n=x==c?y:y==c?x:-1;if(n>=0&&!da.has(n)){da.add(n);q.push([...d,n])}}}return[b]};
 async function di(i,nhin){
- if(che=='ban')await raBan();if(ban||che!='phong')return;if(i==P.o){if(nhin)await quayToi(nhin);return}ban=true;ngungNoi();
+ if(che=='ban')await raBan(i!=P.o);if(ban||che!='phong')return;if(i==P.o){if(nhin)await quayToi(nhin);return}ban=true;ngungNoi();
  try{await luot_(duong(P.o,i),nhin||V(...P.diem[i].nhin))}catch(e){console.error(e);window.__cho=0;Net.thoi();ban=false;veMuc();phuDe('Chưa tải được hình khu này. Kiểm tra kết nối mạng rồi thử lại.');setTimeout(()=>phuDe(''),5000);return}
  ban=false;veMuc();noi();if(P==chinh)napTruoc()}
 const gocGan=(a,b)=>a+((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,em5=t=>t*t*t*(t*(t*6-15)+10);
@@ -83,14 +83,16 @@ async function luot_(D,p){
  const N=[A,...D.map(kt)],C=N.length>2?new T.CatmullRomCurve3(N,false,'centripetal'):new T.LineCurve3(A,b),L=C.getLength();
  // vị trí (theo độ dài) của từng điểm trung gian trên đường cong
  const moc=[0];{let l=0,c=N[0];for(let n=1;n<N.length;n++){l+=c.distanceTo(N[n]);moc.push(l);c=N[n]}for(let n=1;n<moc.length;n++)moc[n]/=l||1}
- const y0=yaw,q0=pit;let[y1,q1]=gocToi(p,b);const xa=L>7,T_=Math.min(11500,2100+L*330+Math.min(2600,Math.abs(gocGan(y0,y1)-y0)*900));let yl=yaw,pl=pit,tr=performance.now(),n0=0;const f0=fovD;
+ // Góc cúi (nhìn sa bàn, bản đồ) tách riêng: rời chỗ cũ là ngẩng lên ngay, tới gần đích mới cúi xuống; giữa đường luôn nhìn ngang, không chĩa xuống sàn.
+ const NG=-.05,y0=yaw,q0=Math.max(pit,NG),cui0=Math.min(0,pit-NG);let[y1,qc]=gocToi(p,b);const q1=Math.max(qc,NG),cui1=Math.min(0,qc-NG);const xa=L>7,T_=Math.min(11500,2100+L*330+Math.min(2600,Math.abs(gocGan(y0,y1)-y0)*900));let yl=yaw,pl=q0,tr=performance.now(),n0=0;const f0=fovD;
  P.u.p1.value=anh[0];P.u.c1.value.copy(N[1]);P.u.t.value=0;Net.sang(D.length==1);
  await chay(T_,k=>{const e=em(k)*.55+em5(k)*.15+k*.30*em(kep(k*6,0,1))*1+(.30-.30*k)*em(kep((k-.82)/.18,0,1)),g=performance.now(),d=Math.min(.1,(g-tr)/1000);tr=g;C.getPointAt(Math.min(1,e),cam.position);
   let n=n0;while(n<D.length-1&&e>=moc[n+1])n++;if(n!=n0){for(;n0<n;)n0++;P.u.p0.value=anh[n-1];P.u.c0.value.copy(N[n]);P.u.p1.value=anh[n];P.u.c1.value.copy(N[n+1]);Net.roi();Net.sang(n==D.length-1)}
   P.u.t.value=em(kep(((e-moc[n])/(moc[n+1]-moc[n])-.12)/.76,0,1));
   if(xa&&D.length>1){const q=C.getPointAt(Math.min(1,e+2.6/L)),tx=q.x-cam.position.x,ty=q.y-cam.position.y,w=em(kep((e-.45)/.5,0,1));let h=Math.hypot(tx,ty)>.3?Math.atan2(tx,ty):y1;h=gocGan(yl,h);const v=gocGan(h,y1);h=tron(h,v,w);const a=1-Math.exp(-d*2.1*kep(k*4,.10,1));yl+=(h-yl)*a;pl+=(tron(0,q1,w)-pl)*a;const c=em5(kep((k-.60)/.40,0,1));yaw=tron(yl,gocGan(yl,y1),c);pit=tron(pl,q1,c)}
-  else{yaw=tron(y0,gocGan(y0,y1),em5(k));pit=tron(q0,q1,em5(k))}});
- fov=fovD=f0;yaw=((y1+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;pit=q1;P.u.p0.value=anh[anh.length-1];P.u.c0.value.copy(b);P.u.t.value=0;cam.position.copy(b);P.o=dich;Net.nhan()}
+  else{yaw=tron(y0,gocGan(y0,y1),em5(k));pit=tron(q0,q1,em5(k))}
+  pit+=cui0*(1-em(kep(k/.34,0,1)))+cui1*em(kep((k-.6)/.4,0,1))});
+ fov=fovD=f0;yaw=((y1+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;pit=qc;P.u.p0.value=anh[anh.length-1];P.u.c0.value.copy(b);P.u.t.value=0;cam.position.copy(b);P.o=dich;Net.nhan()}
 const chay=(ms,f)=>new Promise(r=>{const t0=performance.now();const g=()=>{const k=Math.min(1,(performance.now()-t0)/ms);f(k);k<1?viec.push(g):r()};viec.push(g)});let viec=[];
 async function quayToi(p,ms=900){let[a,b]=gocToi(p);const y0=yaw,q0=pit;a=y0+((a-y0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;await chay(ms,k=>{yaw=tron(y0,a,em(k));pit=tron(q0,b,em(k))})}
 /** Bộ nạp ô nét: mảng kết cấu 1024 x 1024 x NMAX lớp, có 3 mức thu nhỏ; ô xa tầm nhìn nhất nhường chỗ. */
@@ -305,8 +307,8 @@ function veBang(k){const d=DIA.dv[k];moBang(DV[k].ten,n=>{n.append(E_('p','',DV[
   n.append(E_('p','nho',(d.vung.length?'Vùng viền vàng là phạm vi địa bàn hoạt động hải quan'+(d.bien?' trên biển, theo Thông tư số 50/2025/TT-BXD. ':', theo Nghị định số 153/2026/NĐ-CP. '):'')+(d.diem.some(e=>e.vung)?'Ranh khu công nghiệp, cảng: © OpenStreetMap contributors. ':'')+(d.diem.some(e=>e.gd)?'Vị trí của '+d.diem.filter(e=>e.gd).map(e=>e.ten).join('; ')+' là gần đúng.':'')))});
  const r=innerWidth>760;banDo.lech=r?420:0;banDo.lechY=r?0:innerHeight*.46}
 function tatBan(){banDo.tat();che='phong';cam.near=.06;cam.updateProjectionMatrix();document.body.classList.remove('ban');if(chim)chim.hien=true;phuDe('')}
-/** Rời bản đồ, máy quay bay về chỗ đứng. */
-async function raBan(){if(che!='ban'||ban)return;ban=true;dongBang();const p=cam.position.clone(),q=cam.quaternion.clone(),d=V(...P.diem[P.o].vt);nhinVe(V(...P.diem[P.o].nhin));const q1=quat(null,huongCam(),V(0,0,1));tatBan();che='ve';await chay(1900,t=>{const e=em(t);cam.position.lerpVectors(p,d,e);cam.quaternion.slerpQuaternions(q,q1,e)});che='phong';ban=false;veMuc()}
+/** Rời bản đồ, máy quay bay về chỗ đứng; diTiep: sắp đi nơi khác nên ngẩng lên nhìn ngang luôn. */
+async function raBan(diTiep=false){if(che!='ban'||ban)return;ban=true;dongBang();const p=cam.position.clone(),q=cam.quaternion.clone(),d=V(...P.diem[P.o].vt);nhinVe(V(...P.diem[P.o].nhin));if(diTiep===true)pit=Math.max(pit,-.05);const q1=quat(null,huongCam(),V(0,0,1));tatBan();che='ve';await chay(2700,t=>{const e=em(t);cam.position.lerpVectors(p,d,e);cam.quaternion.slerpQuaternions(q,q1,e)});che='phong';ban=false;veMuc()}
 /* ---------- Thuyết minh: giọng đọc + phụ đề ---------- */
 let doc=true,am=new Audio,ds_=0;am.preload='auto';
 const phuDe=t=>{$('loi').textContent=t;$('loi').style.opacity=t?1:0};
@@ -395,7 +397,7 @@ const Dan={con:0,lenh:false,L:[],i:0,nghi:false,lap:false,ban:'k',luot:0,coNhac:
    if(!con())return;await this.toi(x);while(this.nghi&&con())await ngu(80);if(!con())return;await this.doc(x,con);await this.cho(650,con)}
   if(!con())return;await this.cho(this.lap?7000:1500,con);if(!con())return;if(this.lap)return this.bat(this.ban);this.thoi();if(che=='ban')raBan()},
  /** Đưa máy quay tới đúng chỗ của đoạn x rồi đứng im. */
- async toi(x){if(x.o=='ban'){if(che!='ban')await this.goi(()=>moBanDo());else chonDV(null);await ngu(1500);return}if(che=='ban')await raBan();const n=typeof x.n=='string'?tranhNhin(x.n):V(...x.n);fovD=x.f||vh();if(P.o!=x.o)await this.goi(()=>di(x.o,n));else await quayToi(n,1700)},
+ async toi(x){if(x.o=='ban'){if(che!='ban')await this.goi(()=>moBanDo());else chonDV(null);await ngu(1500);return}if(che=='ban')await raBan(P.o!=x.o);const n=typeof x.n=='string'?tranhNhin(x.n):V(...x.n);fovD=x.f||vh();if(P.o!=x.o)await this.goi(()=>di(x.o,n));else await quayToi(n,1700)},
  async doc(x,con){const c=x.l.match(/[^.?!]+[.?!]?/g).map(t=>t.trim()).filter(Boolean),dai=c.map(t=>t.length+8),tg=dai.reduce((a,b)=>a+b,0),u=tiengCua('kc-'+x.m),d=(x.a||[]).map((a,i,L)=>[i/L.length,a]);let co=doc,t=0,T_=tg*66,cau='',anh=-1,dv=-1;
   if(co){am.src=u;am.onerror=null;co=await am.play().then(()=>true,()=>false);if(!co&&giong&&con()&&!this.nghi){am.src=tiengCua('kc-'+x.m,1);co=await am.play().then(()=>true,()=>false)}if(!con())return am.pause()}this.tiep=()=>{const v=()=>{if(co)am.play().catch(()=>0)};x.o!='ban'&&P.o==x.o&&che=='phong'?quayToi(typeof x.n=='string'?tranhNhin(x.n):V(...x.n),900).then(v):v()};
   if(co&&!am.duration)await new Promise(r=>{am.addEventListener('loadedmetadata',r,{once:true});setTimeout(r,4000)});
