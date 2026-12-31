@@ -9,15 +9,15 @@ export const TRANH={
  'tv-matuy.jpg':'Ma túy tổng hợp bị thu giữ','tv-phao.jpg':'Pháo bị thu giữ, niêm phong tại kho','tv-tete.jpg':'Tê tê bị giấu trong thùng xe','tv-bien.jpg':'Chó nghiệp vụ kiểm tra hàng hóa trên biển','tv-sung.jpg':'Súng đồ chơi bị thu giữ','tv-thuocla.jpg':'Thuốc lá nhập lậu tại Móng Cái','tv-dienthoai.jpg':'Điện thoại, linh kiện nhập lậu','tv-tieuhuy.jpg':'Tiêu hủy ba kích nhập lậu','tv-covat1.jpg':'Bộ ấm chén gốm sứ bị thu giữ','tv-covat2.jpg':'Bình, lọ hoa lam bị thu giữ',
  'nh-matuy.jpg':'Ma túy (mô hình minh họa)','nh-phao.jpg':'Pháo nổ (mô hình minh họa)','nh-thuocla.jpg':'Thuốc lá ngoại (mô hình minh họa)','nh-dienthoai.jpg':'Điện thoại, vàng (mô hình minh họa)','nh-mypham.jpg':'Mỹ phẩm (mô hình minh họa)','nh-kien.jpg':'Kiện hàng nhập lậu (mô hình minh họa)',
  'dv:hongai-man.jpg':'Hải quan cửa khẩu cảng Hòn Gai','dv:campha-man.jpg':'Hải quan cửa khẩu cảng Cẩm Phả','dv:truso-man.jpg':'Trụ sở Hải quan khu vực VIII','dv:mongcai-man.jpg':'Hải quan cửa khẩu quốc tế Móng Cái','dv:ks-man.jpg':'Đội Kiểm soát Hải quan'};
-/** Nút khu vực ở chân màn hình: [tên, điểm đứng]. */
-export const KHU=[['Sảnh đón',0],['Đại sảnh',1],['Sa bàn',2],['Khánh tiết',3],['Chống buôn lậu',16],['Lịch sử',5],['Trang phục',7],['Chân dung lãnh đạo',11],['Bộ máy',13],['Chiếu phim',15],['Thư viện ảnh','thuvien'],['Phòng nhạc','phongnhac']];
+/** Nút khu vực ở chân màn hình, 6 nhóm: [tên, điểm đứng] hoặc [tên, [[tên, điểm đứng hoặc mã phòng]…]]. */
+export const KHU=[['Đại sảnh',[['Sảnh đón',0],['Đại sảnh',1],['Khu khánh tiết',3],['Nhìn từ trên cao',20],['Nhìn từ phía khánh tiết',21]]],['Sa bàn',2],['Lịch sử',[['Lối vào',4],['Từ 1945 đến 1955',5],['Từ 1955 đến 1975',6],['Trang phục Hải quan',7],['Từ 1976 đến 2005',8],['Từ 2005 đến nay',9]]],['Chống buôn lậu',[['Lối vào',16],['Ma túy, hàng cấm',17],['Pháo, hàng lậu',18],['Cổ vật',19]]],['Lãnh đạo, bộ máy',[['Lối vào',10],['Chân dung lãnh đạo',11],['Lãnh đạo, phần 2',12],['Phó Cục trưởng',14],['Bộ máy, đối ngoại',13],['Chiếu phim',15]]],['Thư viện, phòng nhạc',[['Thư viện ảnh','thuvien'],['Phòng nhạc','phongnhac']]]];
 /** Lối đi nối các điểm đứng (hai chiều). */
-export const LOI_DI=[[0,1],[0,16],[16,17],[16,18],[16,19],[17,18],[17,19],[18,19],[1,2],[1,4],[1,10],[2,3],[3,4],[3,10],[4,5],[4,9],[5,6],[5,9],[6,7],[6,8],[7,8],[8,9],[10,11],[10,13],[10,15],[11,12],[11,13],[12,14],[12,15],[13,14],[14,15]];
+export const LOI_DI=[[0,1],[0,16],[16,17],[16,18],[16,19],[17,18],[17,19],[18,19],[1,2],[1,4],[1,10],[2,3],[3,4],[3,10],[4,5],[4,9],[5,6],[5,9],[6,7],[6,8],[7,8],[8,9],[10,11],[10,13],[10,15],[11,12],[11,13],[12,14],[12,15],[13,14],[14,15],[1,20],[3,21],[20,21]];
 /** Lời thuyết minh từng điểm (giọng đọc: tieng/<số>.mp3), viết lại 31/12/2026: HT chê bản cũ sến, cần lời gần gũi, rõ ý, không hoa mỹ. Căn cứ: tranh tường Phòng truyền thống 2022; phụ lục Công văn số 6591/HQKV8-TCCB ngày 14/12/2026; Nghị định số 02/2021/NĐ-CP (trang phục). */
 export const LOI=[
 "Xin chào quý khách. Đây là Phòng truyền thống điện tử Hải quan khu vực VIII, nơi lưu giữ tư liệu, hình ảnh về quá trình xây dựng và phát triển của đơn vị. Mời quý khách đi thẳng vào đại sảnh, hoặc chọn khu muốn xem ở hàng nút phía dưới.",
 "Giữa đại sảnh là sa bàn địa bàn quản lý của đơn vị. Bên trái là khu lịch sử, từ năm 1945 đến nay. Bên phải là khu giới thiệu tổ chức bộ máy và các thế hệ lãnh đạo. Chỗ nào có vòng sáng nhỏ, quý khách chạm vào để xem kỹ hơn.",
-"Sa bàn được dựng từ ảnh vệ tinh và độ cao thật của địa hình. Mỗi huy hiệu đang xoay là một đơn vị thuộc Hải quan khu vực VIII. Quý khách chạm vào huy hiệu để bay xuống nơi đơn vị làm việc, rồi vào thăm phòng truyền thống của đơn vị đó.",
+"Sa bàn được dựng từ ảnh vệ tinh và độ cao thật của địa hình. Mỗi huy hiệu là một đơn vị thuộc Hải quan khu vực VIII. Quý khách chạm vào huy hiệu để xem địa bàn, các cửa khẩu, cảng, khu công nghiệp của đơn vị, rồi bay xuống thăm phòng truyền thống của đơn vị đó.",
 "Đây là khu khánh tiết, chính giữa là tượng Chủ tịch Hồ Chí Minh. Hai bên trưng bày huân chương, cờ thi đua và bằng khen của đơn vị qua các thời kỳ. Quý khách chạm vào từng khung để đọc rõ nội dung.",
 "Khu lịch sử bắt đầu từ năm 1945, ở bức tường bên trái. Quý khách xem hết tường bên trái rồi vòng sang bên phải là đi đúng trình tự thời gian. Cuối phòng là tủ trưng bày trang phục Hải quan.",
 "Theo Nghị định 192-TC ngày 5 tháng 2 năm 1946, khu vực Quảng Ninh ngày nay có 4 Chánh thu sở và 5 Phụ thu sở. Đến ngày 15 tháng 12 năm 1954, Chi sở Hải quan Hải Ninh được thành lập. Đây là tổ chức hải quan đầu tiên trên địa bàn Quảng Ninh.",
@@ -34,20 +34,10 @@ export const LOI=[
 "Gian này trưng bày về công tác chống buôn lậu. Trên tường là ảnh chụp tang vật thật đã bị thu giữ. Trong tủ là mô hình dựng lại để quý khách dễ hình dung.",
 "Ở đây có ma túy, thuốc lá ngoại, điện thoại và đồ chơi nguy hiểm. Nhiều món nhỏ gọn, dễ cất giấu, nên việc phát hiện đòi hỏi công chức hải quan phải theo dõi và kiểm tra rất kỹ. Quý khách chạm vào ảnh để xem rõ từng loại.",
 "Bên này là pháo nổ, mỹ phẩm và động vật hoang dã. Sau khi thu giữ, tang vật được niêm phong, bảo quản và xử lý theo quy định. Có loại phải tiêu hủy.",
-"Đây là ảnh những cổ vật gốm sứ hoa lam đã bị thu giữ. Trong tủ là mô hình để quý khách xem kỹ kiểu dáng và hoa văn."
+"Đây là ảnh những cổ vật gốm sứ hoa lam đã bị thu giữ. Trong tủ là mô hình để quý khách xem kỹ kiểu dáng và hoa văn.",
+"Từ trên cao, quý khách thấy trọn đại sảnh: sa bàn ở giữa, vòng hoa văn mặt trống đồng quanh sa bàn, khu khánh tiết ở phía trước. Hai bên tường là tám mốc lớn trong lịch sử đơn vị.",
+"Nhìn từ phía khánh tiết xuống, quý khách thấy sa bàn và cửa vào. Trên trần là mặt trống đồng và đàn chim Lạc. Hai bên là lối sang khu lịch sử và khu lãnh đạo, bộ máy."
 ];
-/** Chỗ nhìn khi tự dẫn: [điểm đứng]: mỗi câu trong LOI ứng với một chỗ nhìn [x,y,z]; null là giữ nguyên. */
-export const NHIN={
-1:[[0,2,1.6],[-14,1.5,3.2],[14,1.5,3.2],[0,2,1.6]],
-3:[[0,19,4.4],[-8.2,16.6,2.9],[8.2,16.6,2.9]],
-4:[[-24,-6,2.4],[-30,0,1.9],[-39,0,2.2]],
-5:[[-20.9,-7,2.7],[-20.9,-7,2.7],[-24.6,-7,2.9]],
-6:[[-28.3,-7,2.7],[-31.4,-7,2.9],[-34.5,-7,2.7]],
-7:[[-39.8,0,2.0],[-38.4,-3,1.75],[-38.4,2.6,1.75],[-39.8,0,2.0]],
-8:[[-34.9,7,2.9],[-34.9,7,2.9],[-31.4,7,2.7]],
-9:[[-24,7,2.7],[-20.3,7,2.9],[-20.3,7,2.9],[-16.6,7,2.7]],
-10:[[30,0,1.9],[24,5.5,2.4],[39,0,2.9]],
-13:[[17.2,-7,2.9],[22.2,-7,2.9]]};
 /** Lời giới thiệu từng đơn vị (tieng/dv-<mã>.mp3). */
 export const LOIDV={
 "truso": "Trụ sở Hải quan khu vực VIII đặt tại số 296 đường Cái Lân, phường Tuần Châu. Đây là nơi làm việc của lãnh đạo và các đơn vị tham mưu. Ảnh tư liệu và thông tin về đơn vị ở hai bên tường.",
@@ -68,16 +58,21 @@ export const MOC=[
 ['1954','Ngày 15/12/1954, Nghị định số 140-BCT/KB/NĐ thành lập Chi sở Hải quan Hải Ninh, tổ chức hải quan đầu tiên trên địa bàn Quảng Ninh.',5,'v2','Tên gọi đầu tiên'],
 ['1955','Ngày 27/5/1955, Quyết nghị số 11-TW-HC tạm thời thành lập Chi sở Hải quan Hồng Quảng.',6,'v2','Thêm tên gọi'],
 ['1959','Ngày 18/12/1959, Bộ Ngoại thương chính thức thành lập Chi sở Hải quan Hồng Quảng.',6,'v4'],
+['1960','Tháng 2/1960, Chủ tịch Hồ Chí Minh đi qua Trạm Hải quan Bắc Luân sang thăm Đông Hưng, Trung Quốc; Bác tặng đồng chí Đặng Đình Toản, Chi sở trưởng Chi sở Hải quan Hải Ninh, bức chân dung có chữ ký, đề ngày 20/02/1960.',6,'v4','Bác Hồ qua Trạm Hải quan Bắc Luân'],
 ['1960','Ngày 12/11/1960, giải thể Chi sở Hải quan Hải Ninh, thành lập Phòng Hải quan Hải Ninh trực thuộc Cục Hải quan Trung ương.',6,'v4'],
 ['1964','Ngày 08/02/1964, thành lập Chi cục Hải quan Quảng Ninh trên cơ sở hợp nhất Chi cục Hải quan Hồng Quảng và Phòng Hải quan Hải Ninh.',6,'v4','Tên mới: Chi cục Hải quan Quảng Ninh'],
+['1972','Ngày 10/5/1972, tàu A-ko-pyan của Liên Xô bị bắn cháy tại Cẩm Phả. Hải quan Cẩm Phả tham gia chữa cháy, phối hợp với lực lượng công an đưa người thủy thủ trưởng đã hy sinh về bệnh viện tỉnh.',6,'v4'],
 ['1985','Tháng 5/1985, đơn vị đổi tên, trực thuộc Tổng cục Hải quan. Cùng năm, Đảng bộ được thành lập, đơn vị được tặng Huân chương Lao động hạng Ba.',8,'v5','Đổi tên: Hải quan Quảng Ninh'],
+['1989','Biên giới Việt Nam - Trung Quốc mở cửa trở lại sau 10 năm gián đoạn, hoạt động hải quan tại Bình Liêu, Móng Cái được khôi phục. Năm 1991, thành lập Hải quan cửa khẩu Móng Cái và Hải quan cửa khẩu Hoành Mô.',8,'v6'],
 ['1994','Thực hiện Nghị định số 16/CP ngày 17/3/1994, Hải quan tỉnh Quảng Ninh đổi tên thành Cục Hải quan tỉnh Quảng Ninh.',8,'v6','Đổi tên: Cục Hải quan tỉnh Quảng Ninh'],
 ['2000','Ngày 09/10/2000, đón nhận Huân chương Độc lập hạng Ba.',8,'v6'],
 ['2005','Được Nhà nước phong tặng danh hiệu Anh hùng Lao động thời kỳ đổi mới; biên soạn sách "Lịch sử Hải quan Quảng Ninh".',9,'v6'],
 ['2006','Ngày 21/6/2006, thành lập Chi cục Kiểm tra sau thông quan.',9,'v6'],
 ['2007','Ngày 19/6/2007, thành lập Đội Kiểm soát phòng, chống ma túy.',9,'v6'],
 ['2009','Ngày 20/9/2009, khánh thành trụ sở Hải quan cửa khẩu Móng Cái. Ngày 25/12/2009, Đội Kiểm soát phòng, chống ma túy được tặng Huân chương Chiến công hạng Ba.',9,'v7'],
+['2014','Ngày 01/4/2014, Hệ thống thông quan điện tử tự động VNACCS/VCIS chính thức hoạt động; tờ khai luồng xanh được tiếp nhận, thông quan trong 1 đến 3 giây.',9,'v7'],
 ['2019','Thông quan cầu Bắc Luân II. Ngày 27/5/2019, sân bay Vân Đồn đón chuyến bay quốc tế đầu tiên, địa bàn có đủ ba tuyến: đường bộ, đường biển, đường hàng không.',9,'v7'],
+['2022','Tháng 7/2022, trụ sở mới tại số 296 đường Cái Lân đi vào hoạt động.',9,'v7'],
 ['2025','Tháng 3/2025, sắp xếp tổ chức bộ máy, Cục Hải quan tỉnh Quảng Ninh được tổ chức lại thành Chi cục Hải quan khu vực VIII.',9,'v7','Từ Cục thành Chi cục Hải quan khu vực VIII'],
 ['2027','Từ ngày 01/01/2027, theo Quyết định số 3456/QĐ-BTC ngày 26/11/2026, Chi cục Hải quan khu vực VIII đổi tên thành Hải quan khu vực VIII.',7,'h-ks','Tên hiện nay: Hải quan khu vực VIII']];
 /** Phim chiếu trên màn hình lớn. */

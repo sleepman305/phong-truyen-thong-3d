@@ -9,13 +9,14 @@ function phoiCanh(p){const[c,d,b,a]=p,dx1=b[0]-d[0],dy1=b[1]-d[1],dx2=c[0]-d[0],
  return[b[0]-a[0]+g*b[0],c[0]-a[0]+k*c[0],a[0],b[1]-a[1]+g*b[1],c[1]-a[1]+k*c[1],a[1],g,k]}
 const lenh_=(f,a=[])=>khung?.contentWindow?.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*'),lenh=f=>lenh_(f);
 const ve=()=>{$('dkd').textContent=dangPhat?'Tạm dừng':'Phát';$('dkn').hidden=phan.length<2;$('dkn').textContent=pi?'Về phần 1':'Sang phần 2'};
-const nguon=k=>window.TEP?(window.TEP[`phim/${k}.mp4`]||XA+`phim/${k}.mp4`):`phim/${k}.mp4`;
+/** window.NGOAI: danh sách mã phim YouTube đã chép sẵn vào phim-yt/ của bản chạy không cần mạng (góp ý 31/12/2026). */
+const nguon=k=>window.NGOAI?.includes(k)?`phim-yt/${k}.mp4`:window.TEP?(window.TEP[`phim/${k}.mp4`]||XA+`phim/${k}.mp4`):`phim/${k}.mp4`;
 addEventListener('message',e=>{if(!khung||!yt||e.source!=khung.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}if(d.info?.currentTime!=null)giay=d.info.currentTime;const s=d.event=='onStateChange'?d.info:d.info?.playerState;if(s==null)return;if(s===0)return Tivi.tat();if(s==1)h.classList.add('chay');const p=s==1||s==3;if(p!=dangPhat&&(s==1||s==2)){dangPhat=p;ve()}});
 function vaoPhan(i,chay=true){pi=i;khung.src=nguon(phan[i]);if(chay)khung.play().catch(()=>{dangPhat=false;ve()});ve()}
 export const Tivi={
  get mo(){return!!khung},get phat(){return dangPhat},get day(){return h.classList.contains('kin')},get khung(){return khung},
  /** Gọi ngay trong cú bấm: mở khoá tiếng cho iPhone. ma: mã YouTube, hoặc tên tệp trong phim/. xong: gọi khi tắt. */
- chuan(ma,ten,laYT,xong){this.tat();khiDung=xong;$('dkt').textContent=ten;phan=laYT?TEP[ma]||[]:[ma];pi=0;yt=!phan.length;dangPhat=false;
+ chuan(ma,ten,laYT,xong){this.tat();khiDung=xong;$('dkt').textContent=ten;phan=laYT?TEP[ma]||(window.NGOAI?.includes(ma)?[ma]:[]):[ma];pi=0;yt=!phan.length;dangPhat=false;
   if(yt){khung=document.createElement('iframe');khung.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';khung.allowFullscreen=true;khung.referrerPolicy='strict-origin-when-cross-origin';khung.title=ten;cho=location.protocol=='file:'?`${XA}phat.html?v=${ma}`:`https://www.youtube-nocookie.com/embed/${ma}?autoplay=1&rel=0&playsinline=1&hl=vi&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
    khung.onload=()=>{if(khung?.src)for(const t of[0,600,1800])setTimeout(()=>khung?.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}','*'),t)}}
   else{const v=khung=document.createElement('video');v.playsInline=true;v.controls=true;v.preload='auto';v.src=nguon(phan[0]);cho=v;v.play().then(()=>{if(cho==v){v.pause();v.currentTime=0}}).catch(()=>0);
